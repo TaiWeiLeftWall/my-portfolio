@@ -447,12 +447,14 @@ def assert_minimal_shell_and_mobile_menu(browser):
     assert desktop.locator(".portfolio-nav a[data-nav-link]").count() == 14
     assert desktop.locator(".portfolio-nav-primary a").inner_text() == "精选作品"
     projects = desktop.locator(".portfolio-nav-section").first
-    assert projects.locator(".portfolio-nav-item > a").all_inner_texts() == ["人像", "风光"]
+    assert projects.locator(".portfolio-nav-item > a").all_inner_texts() == ["风光", "人像"]
     editorial = desktop.locator(".portfolio-nav-section").nth(1)
     assert editorial.locator(".portfolio-nav-item > a").all_inner_texts() == [
         "静物", "商业项目", "视频", "新闻摄影", "演出摄影",
     ]
-    portrait_item = projects.locator(".portfolio-nav-item").first
+    portrait_item = projects.locator(".portfolio-nav-item").filter(
+        has=desktop.locator("a[href='index.html#category=portrait']")
+    )
     assert portrait_item.locator(
         ":scope > a[href='index.html#category=portrait']"
     ).inner_text() == "人像"
@@ -588,6 +590,9 @@ def assert_minimal_shell_and_mobile_menu(browser):
     assert toggle.inner_text() == "收起 Close"
     assert toggle.get_attribute("aria-expanded") == "true"
     assert mobile.locator(".portfolio-nav").get_attribute("data-expanded") == "true"
+    assert mobile.locator(".portfolio-nav-section").first.locator(
+        ".portfolio-nav-item > a"
+    ).all_inner_texts() == ["风光", "人像"]
     assert mobile.locator(".portfolio-nav").evaluate(
         "node => ({ borderTopWidth: getComputedStyle(node).borderTopWidth, "
         "scrollbarWidth: getComputedStyle(node).scrollbarWidth, "

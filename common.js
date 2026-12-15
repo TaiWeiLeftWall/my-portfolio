@@ -62,6 +62,7 @@ const PORTFOLIO_NAVIGATION = {
         {
             label: 'PROJECTS 项目',
             items: [
+                { href: 'index.html#category=landscape', label: '风光' },
                 {
                     href: 'index.html#category=portrait',
                     label: '人像',
@@ -71,7 +72,6 @@ const PORTFOLIO_NAVIGATION = {
                         { href: 'index.html#collection=poster', label: '海报拍摄' },
                     ],
                 },
-                { href: 'index.html#category=landscape', label: '风光' },
             ],
         },
         {
